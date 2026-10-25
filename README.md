@@ -1,79 +1,59 @@
 # Final project workspace — Alma Kreho
 
-Welcome to your final-project workspace. Use this private repository to organize your individual project work for **AIDA-1141**. Read this file first, then complete `scope-matrix.md` with your instructor-approved project scope.
+Welcome. This private repository is your workspace for the final project in **AIDA 1141**. Your weekly graded labs remain separate assignments. Read this README, each course brief below, and the current D2L assignment before you begin.
 
-## What this repository is for
+## Proposal and approval status: what Git shows
 
-This repository is for your final project. Your weekly graded labs remain separate assignments and must be completed and submitted on their regular course schedule.
+**Initial Git evidence checked on October 25, 2026:** the repository began with instructor-provided starter files only; there was no student proposal, student project work, or instructor approval record in that initial Git version. This is a dated setup snapshot. Check current D2L feedback or a written instructor message for the proposal decision; later commits may add new evidence.
 
-If you are taking more than one course, you may use a shared project context, question, or permitted dataset. Each course still needs its own clearly labelled work, evidence, and D2L submission. Use the scope matrix to show what belongs to which course.
+| Course | Status visible in this repository |
+|---|---|
+| AIDA 1141 | No proposal or instructor decision is recorded in this Git repository at setup. Check your D2L feedback or written instructor message; do not infer approval from the repository invitation. |
 
-## Your course folders
+This is a statement about the contents of this Git repository. It does **not** say whether you submitted a proposal in D2L or received a decision by email. Check the instructor’s D2L feedback or written message for that decision. If you have an approval, enter its date, course, conditions, and next action in `scope-matrix.md`. If no decision is recorded or you are unsure what was approved, ask before building beyond a small feasibility check. A GitHub invitation is not project approval.
 
-Only folders for your enrolled courses are included below. Follow the course-specific README and assignment instructions in each folder. If a course's instructions are not yet present, ask your instructor before assuming what to submit.
+## Your project and course folders
 
-| Course | Folder | Required final-project submission |
+You are completing an individual project in each enrolled course. If courses share a practical context or permitted input, explain how they connect, but keep each course’s question, method, evidence, package, presentation contribution, and D2L submission identifiable. Each course is worth its own approved 25% final-project component; a shared idea does not combine grades.
+
+| Course | Detailed instructions and deliverables | Submission route |
 |---|---|---|
-| AIDA 1141 | `courses/AIDA-1141/` | Follow current D2L final-project instructions and submit required package through D2L. |
+| AIDA 1141 | `courses/AIDA-1141/README.md` | Follow the complete course brief there; submit through that course’s D2L assignment. |
 
-## Start here
+## Start in this order
 
-1. Read this README and the course-specific final-project instructions.
-2. Fill in `scope-matrix.md` with one row for each course contribution. Keep the wording clear enough that a reader can tell which course outcome, method, evidence, and final deliverable the row covers.
-3. Check that your question is manageable, your data are available and permitted, and your planned output can be completed by the end of Week 15. Get instructor approval where the course requires it.
-4. Keep the work for each course in its own folder. If you reuse a shared input, document it once in `shared-resources/` and explain how each course uses it.
-5. Save meaningful versions as you work. Use commit messages such as `Document data source and limits` or `Add validation results` so your progress is easy to follow.
-6. Bring the requested evidence to the planned feedback checkpoints. You may also email the instructor earlier with the repository link, exact folder or commit, and a specific question.
-7. Complete the peer review assigned to you and submit the filled template in D2L.
-8. Submit each course's final package in the D2L assignment for that course. A repository link is supporting evidence where the course asks for it; it does not replace a required D2L upload.
+1. Read the course brief for every course listed above and open the matching D2L Final Project Proposal/Final Professional Project instructions. D2L is the official location for submissions, grades, and formal feedback.
+2. Check each course’s proposal decision in D2L or written instructor feedback. Record the exact decision and any conditions in `scope-matrix.md`; do not treat the proposed idea as approved just because a folder exists.
+3. Complete `project-charter.md` and one row per course in `scope-matrix.md`. State the user, decision, bounded question, data source/permission, method, output, check for quality, limits, course folder, and D2L package.
+4. If permission, scope, or an approval condition is unclear, email the instructor with the exact course row and question. Use only approved/supplied or clearly permitted data.
+5. Begin with a small feasibility check. Save a meaningful version in Git, run the planned checks, and record where the evidence is. Do not begin a large system build before the question, data, and deliverables are manageable.
+6. Update `project-progress.md` at each checkpoint. Record evidence paths and next actions, not just hours or commit counts.
+7. Complete the assigned peer review, submit the review form in D2L, and prepare the Week 14 or Week 15 presentation.
+8. Submit each course’s final package through that course’s D2L assignment by the deadline shown there. A Git link supports review; it does not replace a required D2L file or GIS package.
 
-## Folder guide
+## Shared project milestones and progress evidence
 
-```text
-README.md
-scope-matrix.md
-project-charter.md
-shared-resources/
-  data-inventory.md
-  provenance-and-permissions.md
-courses/
-  [one folder per enrolled course]
-presentation/
-  presentation-outline.md
-  final-demo-notes.md
-```
+The checkpoints below are feedback opportunities, not extra grades. Progress is judged by the evidence you can show against your course’s project requirements: whether the scope is clear, the inputs are permitted and understood, the workflow runs, checks reveal limitations, claims match results, and another person can follow the final package. The official course rubric remains the grading measure.
 
-Course-specific starter files may require additional folders or a different final package. Follow the course instructions if they are more specific.
+| Week | Evidence to bring | What you should be able to explain |
+|---|---|---|
+| 6 — scope and feasibility | Proposal decision/conditions; question; user and decision; course-by-course scope matrix; source and permission; a small feasibility check. | What problem are you addressing, what is included, and is it possible with permitted data and course tools? |
+| 8 — design | Data inventory/sample; provenance; workflow or analysis plan; baseline; quality/success checks. | What will you do to the data, what will the output look like, and how will you know it is valid? |
+| 10 — prototype | A small end-to-end run from input to first output, with a reproducible command or clear QGIS/BI steps and a run note. | Can you repeat the workflow and show one result? |
+| 12 — validation and revision | Tests, metrics or spatial checks; sensitivity/changed setting; error or failure example; limitation; changes made. | What does the evidence support, what does it not support, and what did you change after checking? |
+| 14 — release candidate | Organized folders; current README/scope matrix; clean-run and privacy checks; peer feedback and your response; presentation outline. | Can another person locate, inspect, and understand the work and its limits? |
+| 15 — final handoff | Clean final package(s); manifest; D2L submission; final presentation and reflection. | Can you demonstrate the working project, trace a result to evidence, explain a limitation, and defend your next step? |
 
-## Feedback and checkpoints
-
-The planned project checkpoints are Weeks 6, 8, 10, 12, 14, and 15, as applicable to your course. These checkpoints are for feedback unless the course's approved instructions state otherwise. They do not create a new grade or change your course's final-project weight.
-
-For an earlier review, email the instructor with (1) the repository link, (2) the exact folder or commit, and (3) the question you want feedback on. Please allow time for a useful review.
+Use `project-progress.md` to record status (Not started, In progress, Ready for feedback, Feedback received, Complete), evidence location, and next action. Do not change a milestone to Complete until the named evidence is present.
 
 ## Presentation and peer review
 
-All final-project work ends by the end of Week 15. In-class project presentations take place in Week 14 or Week 15. Week 16 is the scheduled final-exam period, but there is no course final exam and no project requirement scheduled for Week 16.
+Present your working project in class in Week 14 or Week 15, as scheduled. Show the working workflow or result, point to the evidence for one main conclusion, explain an important limitation, and identify a responsible next step. If your project connects courses, explain the connection while keeping each course’s evidence and assessment separate.
 
-Your presentation should briefly explain the problem and intended user, show the working project or a representative run/output, point to the evidence supporting your main conclusion, explain an important limitation, and state what you would do next. If your project connects multiple courses, explain the connection while keeping the course evidence separate.
+Review at least one classmate’s assigned repository or code plan and submit the completed peer-review template in D2L by the end of Week 15. The review is constructive feedback, not a grade. Use only the read-only access arranged by the instructor; do not edit or copy another student’s work.
 
-You will review at least one classmate's assigned repository or code plan and submit the peer-review template in D2L. A peer review is feedback, not a grade. Repository access is read-only and only for the assigned reviewer. Do not share credentials, copy another student's work, or make changes to someone else's repository.
+## Privacy, Git, and final submission
 
-## Keep your work safe and reviewable
+Keep this repository private. Do not commit passwords, API keys, connection strings, private host details, personal or restricted data, or another student’s work. Document each input’s source and permission. Use meaningful commits that describe real progress. Review the course brief for files that belong in D2L rather than Git, especially large GIS datasets.
 
-- Do not commit passwords, API keys, connection strings, private host information, personal information, or restricted data.
-- Use only course-supplied data or data approved by your instructor. Include a clear source and permission note.
-- Do not make this repository public unless your instructor explicitly tells you to.
-- Do not commit another student's work.
-- Check the course instructions for large datasets and GIS files. Some files belong in the D2L package rather than GitHub.
-
-## Before submitting
-
-- [ ] My `scope-matrix.md` matches the approved scope.
-- [ ] Each course's work is in its own clearly named folder.
-- [ ] The README in each course folder explains how to find or reproduce the main evidence.
-- [ ] Data source, permissions, limitations, and any synthetic status are documented.
-- [ ] No credentials, restricted data, or private personal information are included.
-- [ ] I have followed each course's exact final package and D2L instructions.
-- [ ] I have recorded the repository link and the commit/version that matches my submission, if required.
-- [ ] I have completed my Week 14 or Week 15 presentation and peer-review obligations.
+All final-project work ends by the end of Week 15. Present in class during Week 14 or 15. Week 16 is the scheduled final-exam period, but there is no course final exam or project activity in Week 16.
