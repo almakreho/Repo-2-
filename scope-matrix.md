@@ -1,10 +1,10 @@
 # Project scope matrix — Alma Kreho
 
-Use the idea in your D2L proposal as the starting point, or outline your idea here if you have not submitted one. Keep planning and safe feasibility work moving while feedback arrives. A proposal submission confirms receipt; it does not by itself mean the scope was approved. Use one row per course contribution.
+Use one row for each course. For an approved course, start with your proposal and improve the plan as you learn more. Update this table when the question, data, method, or expected result changes. Save important versions in Git and add a short note about each change. If no proposal is listed for a course, submit one through D2L. If the assignment is closed, email your instructor.
 
 | Course | Course outcome or project component | User and decision | Bounded question | Data and permission/source | Method or tool | Evidence/output | How success or quality will be checked | Main limits/risks | Course folder and D2L submission |
 |---|---|---|---|---|---|---|---|---|---|
-| AIDA 1141 | Describe your current project idea; update it when you receive feedback. | [Describe your current working idea; update it when you receive feedback.] | [Describe your current working idea; update it when you receive feedback.] | [Identify a source you may use; note its permission or licence.] | [Use only required course tools.] | [Describe how you will check this work.] | [Describe how you will check this work.] | [Limits to confirm.] | `courses/AIDA-1141/`; use the current D2L final-project assignment. |
+| AIDA 1141 | Course part of your approved proposal; add detail as you work. | [Describe the user, decision, or question for this course.] | [Describe the user, decision, or question for this course.] | [Identify a source you may use; note its permission or licence.] | [Use only required course tools.] | [Describe how you will check this work.] | [Describe how you will check this work.] | [Limits to confirm.] | `courses/AIDA-1141/`; use the current D2L final-project assignment. |
 
 ## Shared project context (if applicable)
 
