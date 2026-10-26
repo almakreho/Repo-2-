@@ -18,7 +18,7 @@ Use the idea in your D2L proposal as the starting point, or outline your idea he
 
 ## Feedback and changes
 
-Use this table to note guidance you receive and the step you take in response. You can keep working on planning and safe feasibility while feedback is pending.
+Use this table to note guidance you receive and the step you take in response. Continue with planning and small feasibility checks using data you are allowed to use. Add any feedback you receive and the action you take.
 
 | Date | Course | Feedback received | What I will do next |
 |---|---|---|---|
