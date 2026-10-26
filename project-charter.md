@@ -7,5 +7,5 @@
 - **What is outside scope:** [What the project will not build or claim.]
 - **Shared inputs:** [List inputs used in more than one course, with permission and source.]
 - **Course contributions:** [Summarize how the separate questions and evidence fit together.]
-- **Approval status and date:** [Pending / approved / revise; record the instructor decision.]
+- **Instructor feedback (if received):** [Summarize feedback and your next step. Continue with safe planning while waiting for feedback.]
 - **Target finish:** End of Week 15.
