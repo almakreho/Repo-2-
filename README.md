@@ -10,9 +10,9 @@ The table below shows whether each course proposal is approved. An approved prop
 |---|---|
 | AIDA 1141 | Approved as submitted. |
 
-**Start with each approved proposal.** As you work, improve the plan and update `project-charter.md` and `scope-matrix.md`. Save each important version in Git, and use a short note to explain what changed. Keep the main question and promised result from your approved proposal. Email your instructor before making a major change to either one.
+For each course marked **Approved as submitted**, start with that proposal. As you work, improve the plan and update `project-charter.md` and `scope-matrix.md`. Save each important version in Git and add a short note about what changed. Keep the proposal’s main question and expected result. Email your instructor before making a major change to either one.
 
-For any course marked “No proposal is listed,” submit a proposal through D2L. If the assignment is closed, email your instructor. Use only data you are allowed to use. Do not use private or restricted data unless your instructor has approved it.
+For each course marked **No proposal was found**, submit a proposal through D2L. If the assignment is closed, email your instructor. Use only data you are allowed to use. Do not use private or restricted data unless your instructor has approved it.
 
 ## Your project and course folders
 
@@ -27,7 +27,7 @@ You are completing an individual project in each enrolled course. If courses sha
 1. Read the course brief for every course listed above and open the matching D2L Final Project Proposal/Final Professional Project instructions. D2L is the official location for submissions, grades, and formal feedback.
 2. For each approved course, use your proposal as the starting point. Complete `project-charter.md` and one row per course in `scope-matrix.md`. State who the project is for, the question it addresses, the data source and permission, the method, the expected result, how you will check it, its limits, and where the work and D2L submission will be. For any course without an approved proposal, submit one through D2L. If the assignment is closed, email your instructor.
 3. Use course-supplied, synthetic, or clearly permitted public data for early work. Do not assume permission to use personal, employer, client, institutional, or restricted data.
-4. Run a small feasibility check and continue with other safe project tasks. Follow any feedback you receive in D2L or email. If a step depends on unclear permission, a major scope change, or claims the evidence cannot support, continue with another task and email the instructor with a specific question.
+4. Test a small part of your plan first. Follow feedback you receive in D2L or email. If you are unsure about data permission or a major change, email your instructor before taking that step. You can continue with other parts of the project in the meantime.
 5. Save each important version in Git with a short note about what changed. Update `project-progress.md` with the work you completed and the next step.
 6. Complete the assigned peer review and submit its template in D2L. The peer-review schedule and template will be posted in D2L.
 7. Submit each course’s final package in the matching D2L assignment by **December 7, 2026** (check D2L for the exact time and package requirements). A Git link supports review; it does not replace a required D2L upload or GIS package.
