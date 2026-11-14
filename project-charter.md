@@ -1,12 +1,23 @@
 # Project charter
 
-- **Project title:** [Working title]
-- **Intended user/team:** [Who could use the work?]
-- **Practical question or decision:** [What will this project help someone understand or decide?]
-- **Project boundary:** [Data period, system, population, place, or records included.]
-- **What is outside scope:** [What the project will not build or claim.]
-- **Shared inputs:** [List inputs used in more than one course, with permission and source.]
-- **Course contributions:** [Summarize how the separate questions and evidence fit together.]
-- **Proposal status:** See the proposal status table in `README.md`.
-- **Plan updates:** [Describe how you refined the plan and what changed.]
-- **Target finish:** End of Week 15.
+- **Project title:** Predicting Customer Turnover for Mint Smartwash Subscription Plans
+- **Intended user/team:** Mint Smartwash management (retention decisions)
+- **Practical question or decision:** Which Unlimited Wash Club members are at
+  high risk of cancelling in the next 30 days, and which should receive a
+  retention intervention? Based on wash frequency, membership tier, and
+  subscription tenure.
+- **Project boundary:** One Mint Smartwash location; synthetic member records;
+  single 30-day cancellation window; 3 features.
+- **What is outside scope:** Weather data, multi-location analysis, multi-car
+  family discounts, production deployment, live scoring.
+- **Shared inputs:** None shared across courses — AIDA 1141 is the only enrolled
+  course. 
+- **Course contributions:** AIDA 1141 only — full pipeline: data generator →
+  baseline + logistic regression → evaluation vs. baseline → ranked risk list
+  and recommendation.
+- **Proposal status:** Approved as submitted (see README.md).
+- **Plan updates:** Feature wording standardised to "wash frequency, membership
+  tier, subscription tenure." Evaluation primary metric set to recall (with
+  confusion matrix), since accuracy misleads on imbalanced churn data.
+- **Target finish:** End of Week 15 (final package due Dec 7, 2026; present
+  Week 14/15 per D2L schedule).
