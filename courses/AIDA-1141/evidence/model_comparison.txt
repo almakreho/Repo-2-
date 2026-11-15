@@ -1,10 +1,12 @@
 MODEL COMPARISON — test set
 Train rows: 1400, Test rows: 600
 Test churn rate: 14.333%
+ROC-AUC: 0.744
 
               model  accuracy  precision   recall       f1  TP  FP  TN  FN
-Baseline (all stay)  0.856667        0.0 0.000000 0.000000   0   0 514  86
-Logistic regression  0.858333        0.6 0.034884 0.065934   3   2 512  83
+Baseline (all stay)  0.856667   0.000000 0.000000 0.000000   0   0 514  86
+          LR @ 0.50  0.858333   0.600000 0.034884 0.065934   3   2 512  83
+       LR @ top 20%  0.783333   0.316667 0.441860 0.368932  38  82 432  48
 
 Feature coefficients (scaled):
       wash_frequency: -0.920
