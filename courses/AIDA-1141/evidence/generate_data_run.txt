@@ -1,0 +1,27 @@
+Wrote 2000 rows to courses/AIDA-1141/data/mint_smartwash_synthetic.csv
+Observed 30-day churn rate: 14.250% (target ~12%)
+
+Class balance:
+cancelled_30d
+0    0.8575
+1    0.1425
+Name: share, dtype: float64
+
+Churn rate by tier:
+membership_tier
+Basic      0.147
+Plus       0.121
+Premium    0.164
+Name: cancelled_30d, dtype: float64
+
+Mean wash_frequency by outcome:
+cancelled_30d
+0    4.20
+1    2.93
+Name: wash_frequency, dtype: float64
+
+Mean tenure_months by outcome:
+cancelled_30d
+0    25.30
+1    18.38
+Name: tenure_months, dtype: float64
