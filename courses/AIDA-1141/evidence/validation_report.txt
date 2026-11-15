@@ -1,0 +1,36 @@
+======================================================================
+WEEK 12 VALIDATION
+======================================================================
+Primary split ROC-AUC: 0.744
+
+1. SENSITIVITY — flag rate vs. recall/precision
+ flag_rate   recall  precision    TP    FP
+       10%    0.267      0.383    23    37
+       20%    0.442      0.317    38    82
+       30%    0.605      0.289    52   128
+       40%    0.721      0.258    62   178
+
+2. STABILITY — 5 different splits (test_size=0.30)
+  seed    roc_auc   recall@20%   prec@20%
+     1      0.739        0.465      0.333
+     7      0.725        0.395      0.283
+    42      0.744        0.442      0.317
+   101      0.769        0.465      0.333
+  2026      0.759        0.488      0.350
+
+ROC-AUC   mean 0.747  sd 0.016
+Recall@20 mean 0.451  sd 0.032
+
+3. FAILURE EXAMPLES
+
+High predicted risk but did NOT cancel (false positives):
+ wash_frequency  tenure_months  monthly_fee  actual  proba
+          0.910              2       39.990       0  0.538
+          0.950              3       39.990       0  0.524
+          1.140              4       39.990       0  0.493
+
+Low predicted risk but DID cancel (false negatives):
+ wash_frequency  tenure_months  monthly_fee  actual  proba
+         10.110              1       29.990       1  0.018
+          6.930             25       29.990       1  0.030
+          6.960             19       29.990       1  0.037
