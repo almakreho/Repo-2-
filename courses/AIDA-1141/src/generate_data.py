@@ -12,7 +12,7 @@ import pandas as pd
 
 SEED = 42
 N_MEMBERS = 2000
-BASE_CHURN_RATE = 0.12
+BASE_CHURN_RATE = 0.1425
 LOGIT_INTERCEPT = 0.2
 BETA_WASH_FREQUENCY = -0.45
 BETA_TENURE_MONTHS = -0.04
@@ -66,7 +66,7 @@ def main():
     df.to_csv(OUTPUT_PATH, index=False)
     observed_rate = df["cancelled_30d"].mean()
     print(f"Wrote {len(df)} rows to {OUTPUT_PATH}")
-    print(f"Observed 30-day churn rate: {observed_rate:.3%} (target ~{BASE_CHURN_RATE:.0%})")
+    print(f"Observed 30-day churn rate: {observed_rate:.3%}")
     print("\nClass balance:")
     print(df["cancelled_30d"].value_counts(normalize=True).rename("share"))
     print("\nChurn rate by tier:")

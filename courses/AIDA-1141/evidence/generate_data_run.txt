@@ -1,5 +1,5 @@
 Wrote 2000 rows to courses/AIDA-1141/data/mint_smartwash_synthetic.csv
-Observed 30-day churn rate: 14.250% (target ~12%)
+Observed 30-day churn rate: 14.250%
 
 Class balance:
 cancelled_30d

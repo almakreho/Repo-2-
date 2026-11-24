@@ -1,0 +1,33 @@
+==================================================================================
+MODEL COMPARISON — test set
+Train rows: 1400, Test rows: 600
+Test churn rate: 14.333%
+==================================================================================
+              model  accuracy  precision  recall    f1  TP  FP  TN  FN
+Baseline (all stay)     0.857      0.000   0.000 0.000   0   0 514  86
+          LR @ 0.50     0.858      0.600   0.035 0.066   3   2 512  83
+       LR @ top 20%     0.783      0.317   0.442 0.369  38  82 432  48
+
+ROC-AUC: 0.744  (0.5 = random, 1.0 = perfect ranking)
+
+Interpretation:
+  Baseline accuracy 0.86 but recall 0.00 — catches zero churners.
+  At 0.5 threshold recall is 0.03: probabilities rank well but too few cross 0.5.
+  Flagging top 20% by risk catches 38 of 86 churners (recall 0.44) at precision 0.32.
+  ROC-AUC 0.744 shows the ranking carries real signal.
+
+Feature coefficients (scaled):
+      wash_frequency: -0.920
+       tenure_months: -0.524
+         monthly_fee: +0.055
+
+Saved comparison to courses/AIDA-1141/evidence/model_comparison.txt
+Saved 600 ranked members to courses/AIDA-1141/evidence/at_risk_members.csv
+
+Top 5 at-risk members:
+ wash_frequency  tenure_months  monthly_fee  actual_cancelled_30d  predicted_churn_prob  flagged_top20
+           0.91              1        39.99                     1                0.5473              1
+           0.91              2        39.99                     0                0.5379              1
+           0.42              9        39.99                     1                0.5265              1
+           0.95              3        39.99                     0                0.5241              1
+           0.88              4        29.99                     1                0.5048              1

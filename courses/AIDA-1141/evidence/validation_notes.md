@@ -28,9 +28,9 @@ Across 5 splits, ROC-AUC stayed in 0.725–0.769 and recall@20 in
 | 20% | 0.442 | 0.317 | 38 | 82 |
 | 30% | 0.605 | 0.289 | 52 | 128 |
 | 40% | 0.721 | 0.258 | 62 | 178 |
-
+Sensitivity table uses the seed-42 split; the stability row reports the mean across 5 splits (0.451). The single-split value falls inside the 0.395–0.488 range.
 Recall rises and precision falls with the flag rate, as expected. At every
-rate, **precision exceeds the 14.3% base rate**, so flagging always beats
+rate, **precision exceeds the 14.25% base rate**, so flagging always beats
 random targeting. Top-20% is a defensible default: catches ~44% of churners
 at ~1-in-3 precision, and a manager can move along the curve to match
 retention capacity.
@@ -38,8 +38,8 @@ retention capacity.
 ## What the evidence supports
 - The model **ranks cancellation risk meaningfully above chance** (AUC ~0.75).
 - The ranking is **stable across splits** (sd 0.016).
-- Flagging the riskiest 20% **more than doubles** the hit rate over random
-  selection (31.7% vs 14.3%).
+- Flagging the riskiest 20% **more than doubles (2.2×)** the hit rate over random
+  selection (31.7% vs 14.25%).
 - Wash frequency and tenure are the dominant signals; fee tier is weak.
 
 ## What the evidence does NOT support
@@ -66,7 +66,7 @@ retention capacity.
 ## Changes made after checking
 - Added evaluation **at a decision-relevant threshold** (top-20% by risk)
   after the 0.5-threshold run showed recall 0.035 despite correct signal —
-  0.5 was a misleading operating point for a 14% base rate.
+  0.5 was a misleading operating point for a 14.25% base rate.
 - Added **ROC-AUC** to measure ranking quality independent of threshold.
 - Added **multi-seed stability** and **failure analysis** to test whether the
   result generalizes beyond one split.

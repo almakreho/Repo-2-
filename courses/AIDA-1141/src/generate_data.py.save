@@ -1,0 +1,4 @@
+ls -la courses/AIDA-1141/src/head -5 courses/AIDA-1141/src/generate_data.py
+
+python courses/AIDA-1141/src/generate_data.py
+
