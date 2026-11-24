@@ -12,3 +12,8 @@
 
 ## Result
 PASS — outputs reproduce the recorded metrics; no `(target ~12%)` label remains.
+
+## Privacy check
+- Secret scan (password/api_key/secret/token/connection_string): no matches.
+- Input data: synthetic, self-generated; no personal or restricted records.
+- Repository: private.
