@@ -1,24 +1,42 @@
 # Final presentation and demo notes
 
-Present the working project in class during Week 14 or Week 15, as scheduled by the instructor. Complete all project work by the end of Week 15. No project activity is scheduled in Week 16.
+Present in class during the December 1–11, 2026 presentation period, at the individual time the instructor shares. Peer reviews are arranged separately. All project work ends by the final submission deadline (final package due in D2L by Dec 7, 2026).
 
-- **Problem and intended user:** Mint Smartwash management loses revenue when Unlimited Wash Club members cancel and currently has no way to spot at-risk members before they leave. The intended user is Mint Smartwash management, who would use a ranked risk list to target retention incentives (e.g., a free premium upgrade) at the members most likely to cancel within 30 days.
+## 1. Introduce the project
+- **Problem:** Mint Smartwash management loses revenue when Unlimited Wash Club members cancel and has no way to spot at-risk members before they leave.
+- **Intended user:** Mint Smartwash management.
+- **Decision supported:** where to target retention incentives (e.g., a free premium upgrade) — at the members most likely to cancel within 30 days.
+- **Proposed solution:** a ranked at-risk member list produced by a reproducible generator + baseline + logistic-regression pipeline.
+- **Scope:** one location; synthetic member records; a 30-day churn window. **Out of scope:** weather, multi-location, multi-car discounts, production deployment, calibrated per-member probabilities.
+- **Success criterion:** ROC-AUC meaningfully above 0.5; ranking stable across 5 splits (small sd); precision beats the 14.25% base churn rate at every flag rate tested (10–40%).
 
-- **Working workflow or output to demonstrate:**
-  1. `courses/AIDA-1141/src/generate_data.py` — generates the documented synthetic member dataset (fixed seed) into `courses/AIDA-1141/data/`.
-  2. `courses/AIDA-1141/src/train_model.py` — loads the data, runs the "everyone stays" baseline and the logistic-regression model, evaluates both.
-  3. Output: confusion matrix + precision/recall table comparing baseline vs. model, and a ranked at-risk member list (CSV in `courses/AIDA-1141/evidence/`).
-  4. `courses/AIDA-1141/src/validate_model.py` — 5-split stability, sensitivity across 10–40% flag rates, and failure analysis.
-  Demo: run the scripts live (or show the recorded run notes) and display the ranked list.
+## 2. Demonstrate the work
+1. `courses/AIDA-1141/src/generate_data.py` — documented synthetic dataset (fixed seed) into `courses/AIDA-1141/data/`.
+2. `courses/AIDA-1141/src/train_model.py` — loads the data, runs the "everyone stays" baseline and the logistic-regression model, evaluates both.
+3. `courses/AIDA-1141/src/validate_model.py` — 5-split stability, sensitivity across 10–40% flag rates, failure analysis.
+4. Output: confusion matrix + precision/recall table, and a ranked at-risk member list (CSV in `courses/AIDA-1141/evidence/`).
+- **Demo:** run the scripts live (or show the recorded run notes) and display the ranked list.
 
-- **Main finding:** On 5-split validation, the model reaches ROC-AUC ≈ 0.747 (sd 0.016) and recall@top-20% ≈ 0.451 (sd 0.032). Flagging the riskiest 20% gives ~31.7% precision versus a 14.25% base churn rate (more than 2× the hit rate of random targeting), and precision exceeds the base rate at every flag rate tested (10–40%). The "everyone stays" baseline scores high accuracy but catches zero at-risk members — which is why accuracy misleads on this imbalanced data.
+## 3. Course contributions
+- AIDA 1141 is my only enrolled course, so there is no shared context across courses. The full pipeline (data generation → baseline + model → evaluation → ranked list) sits entirely within this course.
 
-- **Evidence supporting the main finding:** `courses/AIDA-1141/evidence/` — `model_comparison.txt`, `validation_report.txt`, `validation_notes.md`, and `at_risk_members.csv`. Trace one result: a single row in `at_risk_members.csv` → its model score → the metric in `validation_report.txt` that justifies trusting the ranking.
+## 4. Evidence
+- **Method:** logistic regression on 3 features (wash frequency, tenure, monthly fee), compared against an "everyone stays" baseline.
+- **Main finding:** On 5-split validation, ROC-AUC ≈ 0.747 (sd 0.016) and recall@top-20% ≈ 0.451 (sd 0.032). Flagging the riskiest 20% gives ~31.7% precision versus a 14.25% base churn rate (more than 2× random), and precision beats the base rate at every flag rate. The baseline scores high accuracy but catches zero at-risk members — accuracy misleads on imbalanced data.
+- **Where the evidence lives:** `courses/AIDA-1141/evidence/` — `model_comparison.txt`, `validation_report.txt`, `validation_notes.md`, `at_risk_members.csv`, `clean_run_note.md`.
+- **Trace one result:** a single row in `at_risk_members.csv` → its model score → the metric in `validation_report.txt` that justifies trusting the ranking.
 
-- **Important limitation:** The data is synthetic, generated by my own script. The model can only recover the churn signal I planted — it demonstrates that the method works and is reproducible, not how real Mint Smartwash members actually behave. A user should not conclude these risk scores would transfer directly to real members. Also: one location, 3 features, no weather or life-event context; the output is a ranking, not a calibrated per-member probability.
+## 5. Limitations and responsible use
+- **Data authority:** the data is synthetic and self-generated by me — I own it and may use it; no real member data is involved.
+- **Quality and uncertainty:** 3 features, one location, one 30-day window; the output is a ranking, not a calibrated per-member probability; precision ~0.32 at top-20% means two-thirds of flagged members would not have cancelled.
+- **Risks:** acceptable for a low-cost incentive, not for expensive or irreversible action.
+- **Human oversight:** the ranked list is decision support; a manager reviews before any outreach; no automatic cancellation or punitive action.
+- **Realistic next step:** re-run the pipeline on real permitted data (with privacy approval), add context features (weather, tenure events), and validate recall on a held-out real period before any intervention.
 
-- **Next responsible step:** Re-run the same pipeline on real, permitted Mint Smartwash membership data (with privacy approval), and add context features (weather, tenure events) to test whether the planted relationships hold in reality. Before any intervention, validate the model's recall on a held-out real period.
-
-- **Course connections:** AIDA 1141 is my only enrolled course, so there is no shared context across courses — the full pipeline (data generation → baseline + model → evaluation → ranked list) sits entirely within this course.
-
-- **Presentation questions to prepare for:** (1) *Design/data choice:* why synthetic data, and how I made the generator honest (documented data-generating process, realistic base churn rate, noise, fixed seed). (2) *Validation choice:* why I evaluate on recall and the confusion matrix instead of accuracy — because with a low churn rate, "everyone stays" scores high accuracy while catching zero at-risk members. (3) *Responsibility choice:* how a ranked list would be used responsibly — as decision support for targeted incentives, not automatic cancellation or punitive action, and with awareness of the synthetic-data limitation. (4) *How would you know the model failed?* — name a documented failure case from `validation_notes.md`.
+## 6. Questions to prepare for
+1. **Design/data choice:** why synthetic data, and how I made the generator honest (documented data-generating process, realistic base churn rate, noise, fixed seed).
+2. **Validation choice:** why recall and the confusion matrix instead of accuracy — with a low churn rate, "everyone stays" scores high accuracy while catching zero at-risk members.
+3. **Responsibility choice:** how the ranked list is used responsibly — decision support for targeted incentives, not automatic or punitive action, with the synthetic-data limitation stated.
+4. **How would you know the model failed?** — name a documented failure case from `validation_notes.md` (e.g., a high-frequency, long-tenure member who still cancelled — churn driven by external events the 3 features cannot see).
+5. **A challenge and what I learned:** the 0.5-threshold run showed recall 0.035 despite correct signal; I learned to evaluate at a decision-relevant threshold and to use ROC-AUC for ranking quality.
+6. **How I verified AI-assisted work:** [state honestly — e.g., "I used AI assistance for drafting/review and verified it by re-running every script, matching outputs to expected metrics (0.747 AUC, 14.25% churn), and confirming each claim traces to a file in `evidence/`."]
