@@ -14,3 +14,4 @@
 | validation_notes.md | Interpretation, failure examples, limitations |
 | clean_run_note.md | Reproducibility check |
 | ../../presentation/presentation-outline.md | Week 14 presentation outline (demo, finding, limitation, next step) |
+| ../../scope-matrix.md | Scope + functional requirements (FR1–FR7) |
