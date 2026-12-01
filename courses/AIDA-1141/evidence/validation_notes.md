@@ -76,3 +76,6 @@ retention capacity.
 - Three features only; no weather, life events, or multi-car discounts.
 - One location, one 30-day window.
 - Ranking, not calibrated probability; precision ~0.32 at top-20%.
+
+### Interpreting False Negatives
+The model missed some cancellations. Because the synthetic data generator only includes wash frequency, tenure, and monthly fee, the model cannot account for external churn drivers (e.g., moving away). This is a limitation of the feature set, not the model itself.

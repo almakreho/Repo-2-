@@ -1,3 +1,4 @@
+
 """
 validate_model.py — Sensitivity and failure analysis for the churn model.
 
@@ -27,6 +28,7 @@ DATA_PATH = os.path.join("courses", "AIDA-1141", "data", "mint_smartwash_synthet
 EVIDENCE_DIR = os.path.join("courses", "AIDA-1141", "evidence")
 FEATURES = ["wash_frequency", "tenure_months", "monthly_fee"]
 TARGET = "cancelled_30d"
+ID_COLUMN = "member_id"  # <--- ADDED THIS
 TEST_SIZE = 0.30
 
 
@@ -53,6 +55,9 @@ def main():
     os.makedirs(EVIDENCE_DIR, exist_ok=True)
     df = pd.read_csv(DATA_PATH)
     X, y = df[FEATURES].copy(), df[TARGET].copy()
+    
+    # ADDED: Grab IDs for the failure analysis
+    ids = df[ID_COLUMN].copy()
 
     lines = []
 
@@ -61,8 +66,9 @@ def main():
         lines.append(s)
 
     # --- 1. Sensitivity at different flag rates (primary split) -----------
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=TEST_SIZE, random_state=42, stratify=y
+    # UPDATED: Include `ids` in the split
+    X_train, X_test, y_train, y_test, ids_train, ids_test = train_test_split(
+        X, y, ids, test_size=TEST_SIZE, random_state=42, stratify=y
     )
     model, proba, _ = fit_and_proba(X_train, X_test, y_train, 42)
     auc = roc_auc_score(y_test, proba)
@@ -86,8 +92,9 @@ def main():
     out(f"{'seed':>6} {'roc_auc':>10} {'recall@20%':>12} {'prec@20%':>10}")
     aucs, recalls = [], []
     for seed in [1, 7, 42, 101, 2026]:
-        Xtr, Xte, ytr, yte = train_test_split(
-            X, y, test_size=TEST_SIZE, random_state=seed, stratify=y
+        # UPDATED: Include `ids` in the stability splits as well
+        Xtr, Xte, ytr, yte, ids_tr, ids_te = train_test_split(
+            X, y, ids, test_size=TEST_SIZE, random_state=seed, stratify=y
         )
         _, p, _ = fit_and_proba(Xtr, Xte, ytr, seed)
         a = roc_auc_score(yte, p)
@@ -101,6 +108,10 @@ def main():
     # --- 3. Failure examples ----------------------------------------------
     out("\n3. FAILURE EXAMPLES")
     test_df = X_test.copy()
+    
+    # ADDED: Insert the Member IDs into the test dataframe so we can see who they are
+    test_df.insert(0, ID_COLUMN, ids_test.values) 
+    
     test_df["actual"] = y_test.values
     test_df["proba"] = proba
 

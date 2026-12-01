@@ -21,3 +21,7 @@
   confusion matrix), since accuracy misleads on imbalanced churn data.
 - **Target finish:** End of Week 15 (final package due Dec 7, 2026; present
   Week 14/15 per D2L schedule).
+
+proposed solution: 
+### Alternative Methods Considered
+I chose Logistic Regression over Random Forests because it provides highly interpretable coefficients, which is crucial for explaining *why* a member is flagged. We also compare against a simple heuristic baseline: ranking members strictly by lowest wash frequency.

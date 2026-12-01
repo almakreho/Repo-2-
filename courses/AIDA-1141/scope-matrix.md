@@ -1,16 +1,17 @@
 
 ## Functional requirements — AIDA 1141
 
-What the solution must do (traceable to `src/` and `evidence/`):
-
-| ID | Requirement | Evidence | Status |
-|---|---|---|---|
-| FR1 | Generate a reproducible synthetic member dataset with a documented data-generating process and fixed seed. | `src/generate_data.py`; `evidence/generate_data_run.txt` (seed=42; observed 14.25% churn) | Met |
-| FR2 | Train a baseline ("everyone stays") and a logistic-regression churn model on the same data. | `src/train_model.py`; `evidence/model_comparison.txt` | Met |
-| FR3 | Evaluate the model against the baseline using metrics appropriate to imbalanced data (recall, precision, confusion matrix, ROC-AUC), not accuracy alone. | `evidence/model_comparison.txt`; `evidence/validation_report.txt` | Met |
-| FR4 | Output a ranked at-risk member list a manager could use for targeted retention. | `evidence/at_risk_members.csv` | Met |
-| FR5 | Test stability across multiple train/test splits and sensitivity across flag rates (10–40%). | `src/validate_model.py`; `evidence/validation_notes.md` | Met |
-| FR6 | Document failure cases, limitations, and a responsible next step. | `evidence/validation_notes.md`; `presentation/presentation-outline.md` | Met |
-| FR7 | Provide a reproducible run from raw input to ranked output with a recorded clean-run note. | `evidence/clean_run_note.md` | Met |
-
 **Out of scope:** weather, multi-location, multi-car discounts, production deployment, per-member calibrated probabilities, real member data (until privacy approval).
+
+| ID | Functional Requirement | Test / Verification | Evidence |
+|----|------------------------|---------------------|----------|
+| FR1 | Generate 2,000 synthetic records | Check row count equals 2000 | generate_data_run.txt |
+| FR2 | Split data 70/30 | Check test set shape (600, X) | train_run.txt |
+| FR3 | Train a logistic regression model | Check model coefficients print | train_run.txt |
+| FR4 | Calculate baseline accuracy | Verify baseline is 85.7% | model_comparison.txt |
+| FR5 | Calculate ROC-AUC | Verify AUC is ~0.747 | validation_report.txt |
+| FR6 | Output at-risk CSV | Check file exists and has rows | at_risk_members.csv |
+| FR7 | Test multiple flag rates (10-40%) | Check validation report tables | validation_report.txt |
+| FR8 | Evaluate precision and recall | Verify precision @ top-20% is 0.317 | validation_report.txt |
+| FR9 | Include Member IDs in output | Open CSV and verify ID column | at_risk_members.csv |
+| FR10 | Output a ranked list | Verify risk_score column sorts descending | at_risk_members.csv |

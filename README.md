@@ -1,3 +1,4 @@
+
 # Final project workspace — Alma Kreho
 
 Welcome. This private repository is your workspace for the final project in **AIDA 1141**. Your weekly graded labs remain separate assignments. Read this README, each course brief below, and the current D2L assignment before you begin.
@@ -59,3 +60,11 @@ Review at least one classmate’s assigned repository or code plan and submit th
 Keep this repository private. Do not commit passwords, API keys, connection strings, private host details, personal or restricted data, or another student’s work. Document each input’s source and permission. Use meaningful commits that describe real progress. Review the course brief for files that belong in D2L rather than Git, especially large GIS datasets.
 
 All final-project work ends by the end of Week 15. Present in class during Week 14 or 15. Week 16 is the scheduled final-exam period, but there is no course final exam or project activity in Week 16.
+
+
+## How to Run This Project
+1. Install dependencies: `pip install -r requirements.txt`
+2. Generate data: `python courses/AIDA-1141/src/generate_data.py`
+3. Train model: `python courses/AIDA-1141/src/train_model.py`
+4. Validate model: `python courses/AIDA-1141/src/validate_model.py`
+5. Outputs are in `courses/AIDA-1141/evidence/`.

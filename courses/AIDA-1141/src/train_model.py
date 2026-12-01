@@ -30,6 +30,7 @@ DATA_PATH = os.path.join("courses", "AIDA-1141", "data", "mint_smartwash_synthet
 EVIDENCE_DIR = os.path.join("courses", "AIDA-1141", "evidence")
 FEATURES = ["wash_frequency", "tenure_months", "monthly_fee"]
 TARGET = "cancelled_30d"
+ID_COLUMN = "member_id"  # <--- ADDED THIS
 RANDOM_STATE = 42
 TEST_SIZE = 0.30
 TOP_FRACTION = 0.20  # flag the riskiest 20% of the test set
@@ -52,9 +53,13 @@ def main():
 
     df = pd.read_csv(DATA_PATH)
     X, y = df[FEATURES].copy(), df[TARGET].copy()
+    
+    # ADDED: Save the IDs so we can output them later
+    ids = df[ID_COLUMN].copy()
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
+    # UPDATED: Added `ids` to the train_test_split
+    X_train, X_test, y_train, y_test, ids_train, ids_test = train_test_split(
+        X, y, ids, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
     )
 
     # Baseline: everyone stays
@@ -122,10 +127,15 @@ def main():
 
     # Ranked at-risk list
     at_risk = X_test.copy()
+    
+    # ADDED: Insert the Member IDs as the first column
+    at_risk.insert(0, ID_COLUMN, ids_test.values) 
+    
     at_risk["actual_cancelled_30d"] = y_test.values
     at_risk["predicted_churn_prob"] = proba.round(4)
     at_risk["flagged_top20"] = pred_top
     at_risk = at_risk.sort_values("predicted_churn_prob", ascending=False)
+    
     risk_path = os.path.join(EVIDENCE_DIR, "at_risk_members.csv")
     at_risk.to_csv(risk_path, index=False)
     print(f"Saved {len(at_risk)} ranked members to {risk_path}")

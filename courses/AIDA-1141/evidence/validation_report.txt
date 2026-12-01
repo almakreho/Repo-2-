@@ -24,15 +24,13 @@ Recall@20 mean 0.451  sd 0.032
 3. FAILURE EXAMPLES
 
 High predicted risk but did NOT cancel (false positives):
- wash_frequency  tenure_months  monthly_fee  actual  proba
-          0.910              2       39.990       0  0.538
-          0.950              3       39.990       0  0.524
-          1.140              4       39.990       0  0.493
+member_id  wash_frequency  tenure_months  monthly_fee  actual  proba
+   M01480           0.910              2       39.990       0  0.538
+   M00655           0.950              3       39.990       0  0.524
+   M01703           1.140              4       39.990       0  0.493
 
 Low predicted risk but DID cancel (false negatives):
- wash_frequency  tenure_months  monthly_fee  actual  proba
-         10.110              1       29.990       1  0.018
-          6.930             25       29.990       1  0.030
-          6.960             19       29.990       1  0.037
-
-Saved validation report to courses/AIDA-1141/evidence/validation_report.txt
+member_id  wash_frequency  tenure_months  monthly_fee  actual  proba
+   M00677          10.110              1       29.990       1  0.018
+   M00804           6.930             25       29.990       1  0.030
+   M01157           6.960             19       29.990       1  0.037

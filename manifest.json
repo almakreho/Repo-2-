@@ -1,0 +1,19 @@
+{
+  "project": "AIDA 1141 Final Professional Project",
+  "student": "Alma Kreho",
+  "files": [
+    "project-charter.md",
+    "scope-matrix.md",
+    "requirements.txt",
+    "data-card.md",
+    "decision-brief.md",
+    "responsible-use.md",
+    "retrospective.md",
+    "ai-use.md",
+    "manifest.json",
+    "courses/AIDA-1141/src/generate_data.py",
+    "courses/AIDA-1141/src/train_model.py",
+    "courses/AIDA-1141/src/validate_model.py",
+    "courses/AIDA-1141/evidence/at_risk_members.csv"
+  ]
+}
